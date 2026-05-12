@@ -1,0 +1,115 @@
+:root {
+  --paper: #f3efe1;
+  --paper-deep: #ded7bf;
+  --panel: #fffaf0;
+  --ink: #15201d;
+  --muted: #667168;
+  --soft: #2f3d37;
+  --inverse: #111915;
+  --inverse-2: #1c2923;
+  --acid: #2e7f76;
+  --acid-soft: #9ed8cd;
+  --rust: #b74632;
+  --ochre: #b48635;
+  --graph-blue: rgba(54, 101, 138, 0.16);
+  --pencil: rgba(21, 32, 29, 0.56);
+  --line: rgba(21, 32, 29, 0.24);
+  --line-strong: rgba(21, 32, 29, 0.56);
+  --surface: rgba(255, 250, 240, 0.64);
+  --font-display: 'Hannotate SC', 'Yuanti SC', 'Kaiti SC', 'Songti SC', 'Georgia', serif;
+  --font-body: 'Yuanti SC', 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-hand: 'Hannotate SC', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', serif;
+  --font-mono: 'SFMono-Regular', 'Cascadia Mono', 'Menlo', monospace;
+
+  font-family: var(--font-body);
+  color: var(--soft);
+  background:
+    linear-gradient(90deg, rgba(183, 70, 50, 0.32) 1px, transparent 1px) 72px 0 / 72px 100% fixed,
+    linear-gradient(90deg, var(--graph-blue) 1px, transparent 1px),
+    linear-gradient(180deg, var(--graph-blue) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(46, 127, 118, 0.08), transparent 42%),
+    var(--paper);
+  background-size:
+    72px 100%,
+    36px 36px,
+    36px 36px,
+    auto,
+    auto;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.46;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 17px, rgba(21, 32, 29, 0.035) 18px),
+    linear-gradient(115deg, rgba(180, 134, 53, 0.12), transparent 34%);
+  mix-blend-mode: multiply;
+}
+
+body::after {
+  content: '∂E/∂x  |  verified note  |  Δt = 1 fs';
+  position: fixed;
+  right: clamp(18px, 4vw, 58px);
+  bottom: 22px;
+  z-index: -1;
+  color: rgba(21, 32, 29, 0.13);
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 2vw, 1.8rem);
+  letter-spacing: 0;
+  pointer-events: none;
+  transform: rotate(-2deg);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 4px;
+}
+
+p {
+  margin: 0;
+  line-height: 1.68;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
